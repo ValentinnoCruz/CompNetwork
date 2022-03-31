@@ -1,0 +1,21 @@
+The way the it works is, you have to imagine you have a bunch of computers connected together in a line (each one has two nieghbors except for the ends). 
+The code you write is put onto all of the computers and then they run that program indevidualy(This is all simulated when you run it, but it's the basic idea of whats happening).
+ 
+
+The main functions you'll use to send packets are the makePack() and call Sender.send() functions. logPack() is also useful to check what is being sent in a packet.
+
+An example of broadcasting to the neighbors of a node
+
+"makePack(&sendPackage, TOS_NODE_ID, AM_BROADCAST_ADDR, TTL(unsigned_int), SOME_PROTOCOL, SeqNum(unsigned_int), payload(pointer), PACKET_MAX_PAYLOAD_SIZE);
+call Sender.send(sendPackage, AM_BROADCAST_ADDR);"
+ 
+TOS_NODE_ID refers to the id of the node that is sending the packet
+AM_BROADCAST_ADDR tells the program to send the packet to all the neighbors of the TOS_NODE_ID
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+I think the first project was Flooding, you’ll want to build the packet, and fire off a message to every node in the network.
+Not necessarily in any particular order, just as long as every node receives the packet you should be good
+------------------------------------------------------------------------------------------------------------------------
